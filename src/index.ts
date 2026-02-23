@@ -1,5 +1,6 @@
 export default {
   async fetch(request: Request, env: { MY_BUCKET: R2Bucket }, ctx: ExecutionContext): Promise<Response> {
+    console.log('[Image Proxy] request', request.url);
     const url = new URL(request.url);
     const key = url.pathname.slice(url.pathname.lastIndexOf('/') + 1) ?? undefined;
 
