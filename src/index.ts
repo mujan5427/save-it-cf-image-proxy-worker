@@ -26,7 +26,17 @@ export default {
       },
     });
 
-    console.log(`[Image Proxy] res: `, res);
+    // 把 res 轉成可讀物件（body 是 stream 無法序列化）
+    console.log('[Image Proxy] res 內容:', {
+      url: res.url,
+      status: res.status,
+      statusText: res.statusText,
+      ok: res.ok,
+      redirected: res.redirected,
+      type: res.type,
+      bodyUsed: res.bodyUsed,
+      headers: Object.fromEntries(res.headers.entries()),
+    });
 
     if (!res.ok) {
       return new Response(`Upstream error: ${res.status}`, {
