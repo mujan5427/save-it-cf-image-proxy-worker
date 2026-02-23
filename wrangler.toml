@@ -9,6 +9,10 @@ compatibility_flags = ["nodejs_compat"]
 [observability]
 enabled = true
 
+[[r2_buckets]]
+binding = "MY_BUCKET"
+bucket_name = "save-it-bookmarks-thumbnails"
+
 # 智慧放置（依請求來源就近部署）
 # https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
 # [placement]
