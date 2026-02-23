@@ -22,7 +22,8 @@ export default {
       headers: {
         'User-Agent':
           'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36',
-        Referer: 'https://www.threads.com',
+        // Instagram CDN 常檢查 Referer，用 instagram.com 較容易通過
+        Referer: 'https://www.instagram.com/',
       },
     });
 
