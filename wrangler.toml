@@ -1,0 +1,22 @@
+# Wrangler 設定說明：https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "save-it-cf-image-proxy-worker"
+main = "src/index.ts"
+compatibility_date = "2025-09-27"
+compatibility_flags = ["nodejs_compat"]
+
+# 可觀測性（日誌、指標等）
+[observability]
+enabled = true
+
+[[queues.consumers]]
+queue = "my-queue"
+
+[[queues.producers]]
+binding = "MY_QUEUE"
+queue = "my-queue"
+
+# 智慧放置（依請求來源就近部署）
+# https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+# [placement]
+# mode = "smart"
