@@ -1,7 +1,7 @@
 export default {
   async fetch(request: Request, env: { MY_BUCKET: R2Bucket }, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    const key = url.searchParams.get('key');
+    const key = url.pathname.slice(url.pathname.lastIndexOf('/') + 1) ?? undefined;
 
     if (!key) {
       return new Response('Missing key', { status: 400 });
