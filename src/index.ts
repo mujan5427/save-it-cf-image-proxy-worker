@@ -26,6 +26,8 @@ export default {
       },
     });
 
+    console.log(`[Image Proxy] res: `, res);
+
     if (!res.ok) {
       return new Response(`Upstream error: ${res.status}`, {
         status: res.status,
